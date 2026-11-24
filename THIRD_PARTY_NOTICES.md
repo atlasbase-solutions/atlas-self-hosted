@@ -1,6 +1,6 @@
 # Third-party notices
 
-Atlas Self-Hosted includes third-party software and data. This file lists them with their licenses, as those licenses require for distribution in binary form. It covers Atlas release 1.3.1 and is generated from the shipped binaries and the Portal web application's dependencies.
+Atlas Self-Hosted includes third-party software and data. This file lists them with their licenses, as those licenses require for distribution in binary form. It covers Atlas release 1.3.2 and is generated from the shipped binaries and the Portal web application's dependencies.
 
 Atlas itself is proprietary software; see `LICENSE.md`. Nothing in this file grants rights to Atlas.
 
@@ -39,7 +39,7 @@ The Docker Compose stack and the Kubernetes manifests run these public images. T
 
 | Module | Version | License |
 |---|---|---|
-| `Go standard library and runtime` | 1.27.3 | BSD-3-Clause |
+| `Go standard library and runtime` | 1.27.4 | BSD-3-Clause |
 | `github.com/beorn7/perks` | v1.0.1 | MIT |
 | `github.com/cespare/xxhash/v2` | v2.3.0 | MIT |
 | `github.com/google/uuid` | v1.6.0 | BSD-3-Clause |
@@ -48,7 +48,7 @@ The Docker Compose stack and the Kubernetes manifests run these public images. T
 | `github.com/jackc/pgservicefile` | v0.0.0-20240606120523-5a60cdf6a761 | MIT |
 | `github.com/jackc/pgx/v5` | v5.11.0 | MIT |
 | `github.com/jackc/puddle/v2` | v2.2.2 | MIT |
-| `github.com/klauspost/compress` | v1.20.0 | Apache-2.0 |
+| `github.com/klauspost/compress` | v1.20.2 | Apache-2.0 |
 | `github.com/munnerz/goautoneg` | v0.0.0-20191010083416-a7dc8b61c822 | BSD-3-Clause |
 | `github.com/oschwald/geoip2-golang` | v1.13.0 | ISC |
 | `github.com/oschwald/maxminddb-golang` | v1.13.1 | ISC |
@@ -193,7 +193,7 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 ```
 
-### Go standard library and runtime 1.27.3
+### Go standard library and runtime 1.27.4
 
 ```text
 Copyright 2009 The Go Authors.
@@ -786,7 +786,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### github.com/klauspost/compress v1.20.0
+### github.com/klauspost/compress v1.20.2
 
 ```text
 Copyright (c) 2012 The Go Authors. All rights reserved.

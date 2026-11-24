@@ -1,23 +1,23 @@
 {
   "product": "Atlas Self-Hosted",
-  "version": "1.3.2",
+  "version": "1.3.3",
   "edition": "self-hosted",
   "architecture": "linux/amd64",
-  "source_commit": "b42255def076",
-  "built_at": "2026-11-16T17:12:56Z",
+  "source_commit": "afa254f74e22",
+  "built_at": "2026-11-24T02:30:16Z",
   "license_signing_key_ids": [
     "k1"
   ],
   "artifacts": {
-    "atlas-config-backfill": "7c4958bdc399b4bfce512083220cc6f5a2033a4e12b486d4b731925d6e1d5bd3",
-    "atlas-gateway": "8cd4f24e13fe3e106959d6149c04161b5158663f1d69c4a51ad54d22e57beca6",
-    "atlas-migrate": "48067e17d54266d4c73763d511c36e63d819963740bf0bb2ec4488f9d8363e5f",
-    "atlas-outbound-deliveries": "3dd74888778d2092e63c2c8cad269fa5774ec4b04ee05fd8c8d0d143c7e27b43",
-    "atlas-payouts-quarantine": "5bbd6fdf2d1a42e97831e5df43067681ef946b60fc3b9cba274b3990fc6e9198",
-    "atlas-portal": "8d9417234d535824d661631a03557b851089ac007b701be94bee3f37b65a8405",
-    "atlas-reset-owner-password": "2142b76e564d27a04b704037e2f150fe0d663ad167087429d52386abc24bb255",
-    "atlas-rotate-secrets": "93d2a971de4e372dcb66af1fe98044665d662ce3e5aeb8684be749e904360582",
-    "atlas-setup-code": "e460796d81b4f0a6552d6b768cdb393341dc031e245a8da36f5f8730bc74a160",
-    "atlas-update-check": "257ed8352b29494904068808b5f82bb0e1caafdb51def7c33be336897279fbd5"
+    "atlas-config-backfill": "83e393e0e8514e73ba64bc975ca6391c572413f930e55a443f21c39ba80845a1",
+    "atlas-gateway": "4df29188159fbf4ed00393e43edd68c6b6c6968eeda27ba664659da6cb04c49d",
+    "atlas-migrate": "f345a967db7af19818220a18b91d718e04b517d84123d6206129e4a8a03ee25d",
+    "atlas-outbound-deliveries": "a99efbc349e4479cce24723c5fc910e993d20be880e6fdbe269701bb077808ba",
+    "atlas-payouts-quarantine": "f140a36d24424b2ea6bb6fe804cbcccee5151da3d344078caf6cda3a0e66a0b8",
+    "atlas-portal": "77b755ca7cef1f5e02a4fde468f25464d331f7547bce0587ab844b546716a6bf",
+    "atlas-reset-owner-password": "17f6e703e37a00fe18009db408f5f49dda08da39cf4cdb74c799b45caac35290",
+    "atlas-rotate-secrets": "9f82d2495ddc657cc9435586403f71660284d405a814ae5139386a46bb36c037",
+    "atlas-setup-code": "8841f0e267b8929cba49eb867b06131ea75db542fc9cb273c741b515ab46c180",
+    "atlas-update-check": "b5a5f379022073b23ad1ca57758d72f317c77baf495e1cd987a48a4cb0e12073"
   }
 }

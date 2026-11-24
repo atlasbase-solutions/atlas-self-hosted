@@ -4,6 +4,18 @@ All notable changes to the Atlas Self-Hosted distribution are documented here, n
 
 Version 1.0.9 is the first public release of this repository. Its section lists every customer-facing change made since the 1.0.0 baseline, so that an installation made from an earlier private build can see everything it is about to receive.
 
+## 1.3.3 — 2026-11-24
+
+Changes since 1.3.2.
+
+### Security
+
+- The portal and the gateway are built with Go 1.27.4 and `github.com/klauspost/compress` v1.20.2, which close a published crash in the HTTP/1 server and a panic in frame decompression.
+
+### Features
+
+- A self-hosted installation now applies the terms carried by its license: when the license sets a limit on advertisers, service API keys or webhook endpoints, nothing can be created above it, and the License section in Settings shows these terms (“no limits” when the license carries none). New terms arrive with the next license check, without replacing the key. Once an hour the portal counts the month's attributed conversions and reports this single number with the license check; it never blocks traffic. Licenses issued before this release carry no terms and keep working as before.
+
 ## 1.3.2 — 2026-11-16
 
 Changes since 1.3.1.
