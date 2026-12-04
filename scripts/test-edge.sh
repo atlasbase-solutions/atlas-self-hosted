@@ -469,6 +469,12 @@ run_mode() {
     expect portal.edge.test /internal/settings portal
     expect portal.edge.test /health/ready portal
     expect portal.edge.test /version portal
+    expect portal.edge.test /mcp portal
+    expect portal.edge.test /mcp/oauth/token portal
+    expect portal.edge.test /.well-known/oauth-protected-resource portal
+    expect portal.edge.test /.well-known/oauth-protected-resource/mcp portal
+    expect portal.edge.test /.well-known/oauth-authorization-server portal
+    expect portal.edge.test /oauth/authorize spa
     expect portal.edge.test / spa
     expect portal.edge.test /setup spa
     expect portal.edge.test /c/abc spa
@@ -488,6 +494,8 @@ run_mode() {
     expect track.edge.test /readyz gateway
     expect track.edge.test /api/me 404
     expect track.edge.test /internal/settings 404
+    expect track.edge.test /mcp 404
+    expect track.edge.test /.well-known/oauth-authorization-server 404
     expect track.edge.test /api/setup/status 404
     expect track.edge.test / 404
     expect track.edge.test /setup 404

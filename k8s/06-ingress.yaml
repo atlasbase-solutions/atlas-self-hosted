@@ -5,6 +5,10 @@ metadata:
   namespace: atlas
   annotations:
     nginx.ingress.kubernetes.io/proxy-body-size: 50m
+    # The MCP endpoint for AI assistants streams its answer and may wait up to a
+    # minute for a report: no buffering, and a read timeout above that minute.
+    nginx.ingress.kubernetes.io/proxy-buffering: "off"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "75"
 spec:
   ingressClassName: nginx
   tls:

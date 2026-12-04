@@ -369,11 +369,25 @@ cat <<'EOF'
 	}
 }
 
-# Portal host: the Application API, health and version, and the SPA.
+# Portal host: the Application API, health and version, the MCP endpoint for
+# AI assistants with its OAuth authorization server, and the SPA.
 (portal_routes) {
 	@portal_api path_regexp portal_api ^/(api|internal|health|version)(/|$)
 	handle @portal_api {
 		import to_portal
+	}
+	# MCP and the OAuth metadata it is discovered by. The answer is streamed:
+	# a proxy that held it back would cut a tool call at the client's timeout.
+	@mcp path /mcp /mcp/* /.well-known/oauth-protected-resource /.well-known/oauth-protected-resource/* /.well-known/oauth-authorization-server
+	handle @mcp {
+		header X-Accel-Buffering "no"
+		reverse_proxy portal:11082 {
+			header_up X-Real-IP {client_ip}
+			flush_interval -1
+			transport http {
+				response_header_timeout 60s
+			}
+		}
 	}
 	handle {
 		root * /srv/spa
@@ -479,7 +493,7 @@ if [ "$ip_site" = true ]; then
     printf '\t}\n'
     if [ "$setup" = true ]; then
         printf '\thandle /api/setup/* {\n\t\timport to_portal\n\t}\n'
-        printf '\t@not_published path /api/* /internal/*\n\thandle @not_published {\n\t\trespond 404\n\t}\n'
+        printf '\t@not_published path /api/* /internal/* /mcp /mcp/*\n\thandle @not_published {\n\t\trespond 404\n\t}\n'
         printf '\thandle {\n\t\troot * /srv/spa\n\t\ttry_files {path} /index.html\n\t\tfile_server\n\t}\n'
     else
         printf '\timport portal_routes\n'
@@ -532,7 +546,7 @@ if [ "$setup" = true ]; then
     printf '\thandle /api/setup/* {\n\t\timport to_portal\n\t}\n'
     # The rest of the API is not published before setup: the wizard's SPA
     # must get a clean 404 there, not index.html.
-    printf '\t@not_published path /api/* /internal/* /edge-health\n\thandle @not_published {\n\t\trespond 404\n\t}\n'
+    printf '\t@not_published path /api/* /internal/* /mcp /mcp/* /edge-health\n\thandle @not_published {\n\t\trespond 404\n\t}\n'
     printf '\thandle {\n\t\troot * /srv/spa\n\t\ttry_files {path} /index.html\n\t\tfile_server\n\t}\n'
 else
     # Names the owner is adding in the portal settings are not sites yet:

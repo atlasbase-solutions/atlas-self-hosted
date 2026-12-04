@@ -6,6 +6,14 @@ A new installation needs none of this: follow "One-line installation" or "Quick 
 
 Since 1.0.0 every database schema change arrives as a new numbered migration, and each migration runner records the checksum of every file it applied. An installation of 1.0.0 or later is therefore upgraded in place, without recreating its databases. If the installed version is older than the oldest supported source version of the release you are installing, stop and contact Atlas support before changing binaries or images.
 
+## Upgrading to 1.4.0
+
+Supported source versions: 1.0.0 and later.
+
+Release-specific steps, in order:
+
+1. **migration** (1.4.0): The portal applies its new tenant migration on start; access is on for every role until the network owner turns it off. The portal host must route `/mcp`, `/mcp/*`, `/.well-known/oauth-protected-resource*` and `/.well-known/oauth-authorization-server` to the portal: the edge shipped with this release does so, but a reverse proxy or ingress of your own needs these paths added, without response buffering on `/mcp`. To connect, the portal fetches the assistant's public client description over HTTPS; on an installation without outbound internet access set `PORTAL_MCP_CLIENT_METADATA_DOCUMENTS=false`, and assistants register dynamically instead. A cloud-hosted assistant reaches the portal from the internet, so a portal behind a VPN or with a certificate from a private authority can be used only with an assistant running inside your network. New optional settings: `PORTAL_MCP_RATE_LIMIT_RPM`, `PORTAL_MCP_RATE_LIMIT_RPM_HEAVY`, `PORTAL_MCP_RATE_LIMIT_RPM_TENANT`, `PORTAL_MCP_HEAVY_CONCURRENCY`, `PORTAL_MCP_ALLOWED_ORIGINS`.
+
 ## Upgrading to 1.3.3
 
 Supported source versions: 1.0.0 and later.

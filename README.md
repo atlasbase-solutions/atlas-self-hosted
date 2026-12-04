@@ -220,6 +220,16 @@ This section describes the business surface in detail so that an operator, a sec
 - Per-key, per-network and heavy-report rate limits, unlimited by default in the self-hosted edition.
 - Bearer requests over plain HTTP refused rather than redirected, because the redirect would come too late for the credential.
 
+### AI assistants (MCP)
+
+- A built-in MCP server on your portal domain (`https://<portal domain>/mcp`). Users connect Claude, ChatGPT or any other AI agent that supports MCP, and ask questions about their data in plain language.
+- Every user connects their own assistant by signing in to the portal, including the second factor, and approving a consent screen. No API key is pasted into the assistant. Users see and revoke their connections under Account → AI assistants; the Network Owner sees and revokes every connection in the network.
+- The assistant sees exactly what that user sees in the portal, enforced on the server by the same permission checks: a partner gets only their own traffic, offers and earnings, an advertiser only their own offers, and an affiliate manager only their assigned partners when restricted to them. The tool and prompt lists differ per role.
+- Answers never include payment details, people's contact details, raw visitor IP addresses or User-Agents, secrets, the activity journal or system settings.
+- On by default for every role; the Network Owner can switch it off for a role or a single user. Available in every edition whenever the public API is available, and closed while the portal runs in restricted mode without a license.
+- The MCP server runs inside your installation and does not contact Atlas. Tool results go to the assistant you connect and on to its model provider: with a cloud assistant that data leaves your perimeter, with a local client and a local model it does not. Decide which assistants your network may use and switch MCP off where they are not allowed.
+- Cloud assistants reach `/mcp` from their provider's servers, so they need your portal domain to be reachable from the internet with a publicly trusted certificate. A portal behind a VPN or on a private certificate authority works only with local clients that trust that authority.
+
 ### Accounts, security and the activity journal
 
 - One activity journal with the client address, written in the same transaction as the change it records; a network-wide journal for the owner and a personal security view for every user.
@@ -386,7 +396,7 @@ Where the domains are set by configuration rather than in the first-run wizard (
 
 Both services confirm the license with Atlas over the internet, so the installation needs outbound HTTPS (see [Firewall policy](#firewall-policy)). An installation with no outbound access at all can run in isolated mode (`ATLAS_LICENSE_ISOLATED=true` with an offline license file); ask your Atlas contact for one. The offline file and isolated mode are part of the Enterprise edition; a Base edition license is a token confirmed online. A license can also carry limits on advertisers, service API keys and webhook endpoints: the portal applies them and shows them in Settings → License.
 
-**What is sent to Atlas.** The installation contacts Atlas in four cases only. *License validation* (periodically, from Portal and Gateway): the license, the delivery model, the product version, which service is asking, the installation ID, the host name, a one-time request value and a flag for a possible system clock discrepancy; if traffic arrived on domains the license does not cover, also those domain names with their request counts; and the number of counted conversions since the start of the month, as one aggregate figure used to reconcile the terms of your license edition. *The update check* (only when you run `atlas-update-check` or the network owner clicks **Check now** in Settings → License): the license, the delivery model, the installed version and the license ID. *Reputation data for anti-fraud* (once a day): the license and the delivery model. *Anti-fraud rule quality statistics* — only if you turn on "Anonymised telemetry" in the anti-fraud settings, off by default: daily decision counts with no identifiers, IP addresses, domains or amounts. Atlas also records the IP address and User-Agent of each request. **No customer data is sent** — no traffic, partner, advertiser or end-user data, and no credentials. In isolated mode the installation sends nothing to Atlas at all. The installation ID is shown in Settings → License; quote it when you contact support. Clause 5.8 of the [Atlas License Agreement](https://docs.getatlasbase.com/en/legal/license/) states the same in contractual terms, and [Security and data sent to Atlas](https://docs.getatlasbase.com/en/self-hosted/security/) covers storage, access and outbound connections.
+**What is sent to Atlas.** The installation contacts Atlas in four cases only. *License validation* (periodically, from Portal and Gateway): the license, the delivery model, the product version, which service is asking, the installation ID, the host name, a one-time request value and a flag for a possible system clock discrepancy; if traffic arrived on domains the license does not cover, also those domain names with their request counts; and the number of counted conversions since the start of the month, as one aggregate figure used to reconcile the terms of your license edition. *The update check* (only when you run `atlas-update-check` or the network owner clicks **Check now** in Settings → License): the license, the delivery model, the installed version and the license ID. *Reputation data for anti-fraud* (once a day): the license and the delivery model. *Anti-fraud rule quality statistics* — only if you turn on "Anonymised telemetry" in the anti-fraud settings, off by default: daily decision counts with no identifiers, IP addresses, domains or amounts. Atlas also records the IP address and User-Agent of each request. **No customer data is sent** — no traffic, partner, advertiser or end-user data, and no credentials. The MCP server for AI assistants does not contact Atlas either. In isolated mode the installation sends nothing to Atlas at all. The installation ID is shown in Settings → License; quote it when you contact support. Clause 5.8 of the [Atlas License Agreement](https://docs.getatlasbase.com/en/legal/license/) states the same in contractual terms, and [Security and data sent to Atlas](https://docs.getatlasbase.com/en/self-hosted/security/) covers storage, access and outbound connections.
 
 ### Expiry
 
@@ -571,6 +581,9 @@ Every variable is described in its example file. The examples contain placeholde
 | `ATLAS_INSTALLATION_FILE` | Where the portal publishes the installation's domains for the edge and the Gateway |
 | `ATLAS_LICENSE_TOKEN`, `ATLAS_LICENSE_TOKEN_FILE`, `ATLAS_LICENSE_FILE`, `ATLAS_LICENSE_ISOLATED`, `ATLAS_LICENSE_*_DOMAIN(S)` | The license (see [Licensing](#licensing)); identical in the Gateway |
 | `PORTAL_GATEWAY_INTERNAL_URL` | Where the portal reads the Gateway's license state |
+| `PORTAL_MCP_RATE_LIMIT_RPM`, `PORTAL_MCP_RATE_LIMIT_RPM_HEAVY`, `PORTAL_MCP_RATE_LIMIT_RPM_TENANT`, `PORTAL_MCP_HEAVY_CONCURRENCY` | Limits of the MCP server for AI assistants: calls per minute per person, for heavy report tools and per network, and heavy calls at once. `0` = unlimited |
+| `PORTAL_MCP_ALLOWED_ORIGINS` | Browser origins allowed to call `/mcp` besides the portal itself, comma-separated |
+| `PORTAL_MCP_CLIENT_METADATA_DOCUMENTS` | `true` (default): the portal fetches the assistant's public client description over HTTPS when it connects. Set `false` without outbound internet access; assistants then register dynamically |
 | `OUTBOUND_ALLOWED_TARGET_CIDRS` | Internal networks a user-entered address may reach (receiver test, SMTP); the same value as in the Gateway. Empty is normal; never `0.0.0.0/0` |
 | `ATLAS_LOG_*` | Log channels and the daily file (see [Logs](#logs)); identical names in the Gateway |
 
@@ -604,7 +617,7 @@ The `config-quarantine` Kafka topic keeps configuration events the Gateway could
 
 ```sh
 docker compose --env-file env/compose.env run --rm \
-  --entrypoint atlas-update-check portal -installed 1.3.3
+  --entrypoint atlas-update-check portal -installed 1.4.0
 ```
 
 The same check is available to the network owner in Settings → License (**Check now**), which also shows a ready download command. The tool presents the installation's license to Atlas — `ATLAS_LICENSE_TOKEN`, the license installed from the portal or the offline file, in that order — verifies the signed answer and reports the current release. Atlas answers only a valid license; otherwise the tool shows the license status. To download the release, mount an operator-owned writable directory and add `-download /downloads/<version>` (a new or empty directory): the tool fetches the `vX.Y.Z` archive of this repository from GitHub, unpacks it and keeps it only if every file matches the Atlas release signature. It installs and restarts nothing; read `UPGRADE.md` before replacing a running installation. An isolated installation can download the release on another machine and check the copied directory with `atlas-update-check -verify`.
@@ -659,6 +672,7 @@ TLS load balancer / reverse proxy
 - Restrict SSH and Docker access to your operations network.
 - Outbound from Portal and Gateway: HTTPS (TCP 443) to Atlas for the license check and the update check, unless the installation runs in isolated mode with an offline license file. If your firewall allows only named hosts, ask your Atlas contact for the list.
 - Outbound from the Portal: HTTPS to `antifraud.getatlasbase.com` for reputation data, once a day (the optional anti-fraud quality statistics go there too); your SMTP relay when email is configured; `webrisk.googleapis.com:443` when the domain reputation check is turned on in Settings (off by default).
+- Outbound from the Portal for AI assistants: HTTPS (TCP 443) to the public address of an assistant's client description when a user connects that assistant (with `PORTAL_MCP_CLIENT_METADATA_DOCUMENTS=false` there is none). Inbound, cloud assistants call `/mcp` on the portal domain from their provider's servers.
 - Outbound from the Gateway: the receivers of your outbound postbacks.
 - Outbound from the edge in `direct` mode: the ACME certificate authorities (Let's Encrypt, with ZeroSSL as Caddy's fallback). In `manual` and `proxy` modes the edge makes no outbound connections.
 
@@ -840,7 +854,7 @@ In short: read `UPGRADE.md` and `CHANGELOG.md` for every release you are skippin
 - The Compose stack publishes only the edge; databases, Redis, Kafka and metrics are on an internal network with no host ports.
 - Secrets are supplied at runtime and never embedded in the binaries. A service refuses to start with a placeholder secret or an encryption key that is not 32 random bytes.
 - SMTP credentials and offer signing secrets use different encryption keys.
-- Authorization is enforced on the server, per person and per object, and the public API applies the same checks as the portal.
+- Authorization is enforced on the server, per person and per object, and the public API and the MCP server apply the same checks as the portal.
 - Promo files are returned only by authorized API handlers, never as static files.
 - Outbound requests to user-entered addresses cannot reach internal networks unless the operator allows them.
 - Trusted proxy ranges must be narrow and explicit.

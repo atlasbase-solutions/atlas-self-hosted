@@ -1,18 +1,18 @@
 {
   "key_id": "",
   "product": "atlas",
-  "version": "1.3.3",
-  "published_at": "2026-11-24T02:30:16Z",
+  "version": "1.4.0",
+  "published_at": "2026-12-04T07:51:34Z",
   "artifacts": [
     {
       "name": "atlas-config-backfill",
       "size": 10334368,
-      "sha256": "83e393e0e8514e73ba64bc975ca6391c572413f930e55a443f21c39ba80845a1"
+      "sha256": "5f8de6fecea3205df181a5d31ea18a7d3d88989196402d7417c49d4b00646775"
     },
     {
       "name": "atlas-gateway",
-      "size": 48758944,
-      "sha256": "4df29188159fbf4ed00393e43edd68c6b6c6968eeda27ba664659da6cb04c49d"
+      "size": 48742560,
+      "sha256": "01328e0bfa84c96156b7eda72d5972eeb1c3ffb222577594c3620aa77c2d9533"
     },
     {
       "name": "atlas-migrate",
@@ -26,28 +26,28 @@
     },
     {
       "name": "atlas-payouts-quarantine",
-      "size": 15806624,
-      "sha256": "f140a36d24424b2ea6bb6fe804cbcccee5151da3d344078caf6cda3a0e66a0b8"
+      "size": 15818912,
+      "sha256": "92fb1ea22d5fbe2d1dc6162abc39633881e8e2e45cf03cd9d3a557a817d90670"
     },
     {
       "name": "atlas-portal",
-      "size": 34930848,
-      "sha256": "77b755ca7cef1f5e02a4fde468f25464d331f7547bce0587ab844b546716a6bf"
+      "size": 37965984,
+      "sha256": "96d9e78691e81d722164a486d99ee3fc61ba462180e8db3a0d91db36af4297b7"
     },
     {
       "name": "atlas-reset-owner-password",
-      "size": 10391712,
-      "sha256": "17f6e703e37a00fe18009db408f5f49dda08da39cf4cdb74c799b45caac35290"
+      "size": 10395808,
+      "sha256": "b9765f25923f360b07d7578474ad78cf36e04ec04d1b6326af3fb836829a6516"
     },
     {
       "name": "atlas-rotate-secrets",
       "size": 10440864,
-      "sha256": "9f82d2495ddc657cc9435586403f71660284d405a814ae5139386a46bb36c037"
+      "sha256": "a474473a6269874c34f9ebe66dcc04a58f629c1f76eec92bd46b70a7a25d64a2"
     },
     {
       "name": "atlas-setup-code",
       "size": 10322080,
-      "sha256": "8841f0e267b8929cba49eb867b06131ea75db542fc9cb273c741b515ab46c180"
+      "sha256": "3f5b4829a903b7ba2f67f6d375575b6b35302e769f32d2eedeb828aa87fea2ec"
     },
     {
       "name": "atlas-update-check",
@@ -73,8 +73,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "size": 50719,
-      "sha256": "364197e8c4cfd1ddad0fc2776abc269d6e4ea3d5f382e3032eeb792b3e92eb22"
+      "size": 51464,
+      "sha256": "4151973d011579984ab58b7decfcfdf70369f56c6286c672a07ca20f97aefa3b"
     },
     {
       "path": "LICENSE.md",
@@ -88,8 +88,8 @@
     },
     {
       "path": "README.md",
-      "size": 85839,
-      "sha256": "c3764113cf2e6d80e0a45d1859be14bb7743c7f1f5493c1a74e51675eddb612c"
+      "size": 88781,
+      "sha256": "342c21d27a4536c5cafefc520238dd83251dd2a5dd22592bc064620eef56b3fa"
     },
     {
       "path": "SECURITY.md",
@@ -99,22 +99,17 @@
     {
       "path": "SHA256SUMS",
       "size": 1078,
-      "sha256": "2d7644b29267d51b2ad57553d574203f739de9c54c9e616e7b623c27d52b6e7e"
+      "sha256": "528f789ae1a9021921dc242300bc0ee7490f0c5160c76ae979b3bdd2f4bf0ed8"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
-      "size": 150069,
-      "sha256": "6ce1d824baebe90cb93b123c01f17a664fb0a62c27c0b337339f6020178b125c"
+      "size": 170726,
+      "sha256": "27b94a646f35a5c9a52283b90d280b806afd50f97afe5c120607422e2d202120"
     },
     {
       "path": "UPGRADE.md",
-      "size": 30016,
-      "sha256": "2f9a62f4a9e1192eb6894a2457903e94cb84af8f224d6c1f3b03dbcc4a159ae7"
-    },
-    {
-      "path": "artifacts/frontend/assets/LicenseActivationPanel-BJSZcc0f.js",
-      "size": 3283845,
-      "sha256": "729926e7f7a47516f3d46b0a95968b33bb05c0f97b113033f744c653a2d60797"
+      "size": 31179,
+      "sha256": "8fdacaaf0f66e16ca13b9649db94bcb5e8b4575d809e275ebdc272518705c127"
     },
     {
       "path": "artifacts/frontend/assets/LicenseActivationPanel-BkQ5LYEn.css",
@@ -122,9 +117,14 @@
       "sha256": "d394dd5f4f750c1dd6158ce7d64efc9a4cab4964ac9bfc01b941f3a70c929b07"
     },
     {
-      "path": "artifacts/frontend/assets/SetupWizard-7pSn6r5o.js",
+      "path": "artifacts/frontend/assets/LicenseActivationPanel-CifbGHWH.js",
+      "size": 3338216,
+      "sha256": "615693e691914301b6d64da296e3cbf7b7cc4dde95480f9238b8bfd8058d4ad4"
+    },
+    {
+      "path": "artifacts/frontend/assets/SetupWizard-C2mrwc3h.js",
       "size": 21129,
-      "sha256": "5227e663f754df8ab1ed7d4efa5a702c292c85f0558be6edc450da0fe97ab403"
+      "sha256": "2971d83eba577fadb5055392f1a2c52277aec4f6aedc8572062b09d15da7b4c6"
     },
     {
       "path": "artifacts/frontend/assets/api-BeFKgL2l.js",
@@ -147,14 +147,14 @@
       "sha256": "dba5cb9dbfddb3c8fdb7b6301639615aae9d8a074d688158f24c15aee2f4a5dd"
     },
     {
-      "path": "artifacts/frontend/assets/index-C1n--KvX.js",
-      "size": 1474764,
-      "sha256": "005ffbb673d44fd42889a6752cef8773598e32d45dfad955247518066e6c752c"
+      "path": "artifacts/frontend/assets/index-CzEDjVUJ.css",
+      "size": 345368,
+      "sha256": "5d36985e5c4c015cc729ff2c1d11425fdd5308b587314396a6e09dfe9f655772"
     },
     {
-      "path": "artifacts/frontend/assets/index-EMPSCtwY.css",
-      "size": 341360,
-      "sha256": "d9e6d797d62489050ca19e2cebcb5a767de7351fc79c8a08038f52e602dc4335"
+      "path": "artifacts/frontend/assets/index-EjPs81nu.js",
+      "size": 1493549,
+      "sha256": "fa08cb761fa2d2f9c365c70de04c30b3496522994a99bd31f4123d4a4babcf07"
     },
     {
       "path": "artifacts/frontend/assets/inter-cyrillic-400-normal-HOLc17fK.woff",
@@ -544,17 +544,17 @@
     {
       "path": "artifacts/frontend/index.html",
       "size": 881,
-      "sha256": "163d07cfabd329bf0875887c02c9285054747e37f5f0d626c7a2c08015bac8eb"
+      "sha256": "ee60dac20c3ada369cb13a02730a0a8057d9cecc3a17a142bc4e06d6eeed2b9a"
     },
     {
       "path": "artifacts/linux-amd64/atlas-config-backfill",
       "size": 10334368,
-      "sha256": "83e393e0e8514e73ba64bc975ca6391c572413f930e55a443f21c39ba80845a1"
+      "sha256": "5f8de6fecea3205df181a5d31ea18a7d3d88989196402d7417c49d4b00646775"
     },
     {
       "path": "artifacts/linux-amd64/atlas-gateway",
-      "size": 48758944,
-      "sha256": "4df29188159fbf4ed00393e43edd68c6b6c6968eeda27ba664659da6cb04c49d"
+      "size": 48742560,
+      "sha256": "01328e0bfa84c96156b7eda72d5972eeb1c3ffb222577594c3620aa77c2d9533"
     },
     {
       "path": "artifacts/linux-amd64/atlas-migrate",
@@ -568,28 +568,28 @@
     },
     {
       "path": "artifacts/linux-amd64/atlas-payouts-quarantine",
-      "size": 15806624,
-      "sha256": "f140a36d24424b2ea6bb6fe804cbcccee5151da3d344078caf6cda3a0e66a0b8"
+      "size": 15818912,
+      "sha256": "92fb1ea22d5fbe2d1dc6162abc39633881e8e2e45cf03cd9d3a557a817d90670"
     },
     {
       "path": "artifacts/linux-amd64/atlas-portal",
-      "size": 34930848,
-      "sha256": "77b755ca7cef1f5e02a4fde468f25464d331f7547bce0587ab844b546716a6bf"
+      "size": 37965984,
+      "sha256": "96d9e78691e81d722164a486d99ee3fc61ba462180e8db3a0d91db36af4297b7"
     },
     {
       "path": "artifacts/linux-amd64/atlas-reset-owner-password",
-      "size": 10391712,
-      "sha256": "17f6e703e37a00fe18009db408f5f49dda08da39cf4cdb74c799b45caac35290"
+      "size": 10395808,
+      "sha256": "b9765f25923f360b07d7578474ad78cf36e04ec04d1b6326af3fb836829a6516"
     },
     {
       "path": "artifacts/linux-amd64/atlas-rotate-secrets",
       "size": 10440864,
-      "sha256": "9f82d2495ddc657cc9435586403f71660284d405a814ae5139386a46bb36c037"
+      "sha256": "a474473a6269874c34f9ebe66dcc04a58f629c1f76eec92bd46b70a7a25d64a2"
     },
     {
       "path": "artifacts/linux-amd64/atlas-setup-code",
       "size": 10322080,
-      "sha256": "8841f0e267b8929cba49eb867b06131ea75db542fc9cb273c741b515ab46c180"
+      "sha256": "3f5b4829a903b7ba2f67f6d375575b6b35302e769f32d2eedeb828aa87fea2ec"
     },
     {
       "path": "artifacts/linux-amd64/atlas-update-check",
@@ -618,8 +618,8 @@
     },
     {
       "path": "config/caddy/render.sh",
-      "size": 22663,
-      "sha256": "7452b23ba87c5e9f3ecb8d9deadb21ee43120e7c825e278ff148574be87293dc"
+      "size": 23251,
+      "sha256": "84f022f391407008146db42d3b0c6d42cd45648bbaf1197c3f4123678ea39046"
     },
     {
       "path": "config/clickhouse/custom-settings.xml",
@@ -649,7 +649,7 @@
     {
       "path": "docker-compose.yml",
       "size": 14006,
-      "sha256": "a9283d8c3958de781424f1081713879eaca4698ffa2861b24669d9e75b63b63f"
+      "sha256": "20a8badd230030579587d4a9057e4da1db8df9173f7458401c0f78e3d685ac00"
     },
     {
       "path": "docs/backup-restore.md",
@@ -664,7 +664,7 @@
     {
       "path": "env/compose.env.example",
       "size": 1513,
-      "sha256": "69f0b148b95f599f6fa05909674b488468f37117d8bbd21930e07f87a63688d4"
+      "sha256": "d796137543168c75a0679c6a64f6f2e44b86a73a90ffb5d148f463273c506f15"
     },
     {
       "path": "env/edge.env.example",
@@ -693,8 +693,8 @@
     },
     {
       "path": "env/portal.env.example",
-      "size": 13547,
-      "sha256": "3e35ed31dbb389c6ad51a3f1cb0fdffddfe910428abbea653556a015b87decd3"
+      "size": 14364,
+      "sha256": "e684c78c09e84953496ac199d29b0180e208468b5549a4a4a0385e41cd0999cf"
     },
     {
       "path": "images/frontend/Dockerfile",
@@ -734,32 +734,32 @@
     {
       "path": "k8s/04-jobs.yaml",
       "size": 1315,
-      "sha256": "c052267d96a75d2497adff5495f345617226775916ff056e4a2b74298a0721da"
+      "sha256": "a08f74f6b32bec6b906f34ef27fd80845644badb35dbf645535a236a494ddc69"
     },
     {
       "path": "k8s/05-apps.yaml",
       "size": 6560,
-      "sha256": "179288634b2e893578ce92d5f8ba19615cb876ffdb2f800ecc9195dcc4c3d76a"
+      "sha256": "ded183b04302c4abad0cacb4e495cd0738298cd7af22de397fb7c1fd5eb4d126"
     },
     {
       "path": "k8s/06-ingress.yaml",
-      "size": 720,
-      "sha256": "b554efae0fc358645211d84000b5a81aa0756c09c949be70bdf6e0925b29c444"
+      "size": 992,
+      "sha256": "34b50e91f4436e720c8b7b8844590f1a74e108334481b78b4a0c32deb4f355a3"
     },
     {
       "path": "k8s/README.md",
       "size": 7022,
-      "sha256": "51310437ac8f98bf7e90c718a0832e557ebc4eace9400e4ddb22ebec360c6958"
+      "sha256": "69cd490286bc4d9681adc79dc8eb28d56749d8afc6da8566422b82978f8ec28f"
     },
     {
       "path": "k8s/kustomization.yaml",
       "size": 546,
-      "sha256": "25036664507ac84d89e9a4faed0bd190334226db347759e1e8838d583bc86b5c"
+      "sha256": "80aebd758f224ca2823fb707e2b6c6989d84767d975e68eeeaa987622f3cf982"
     },
     {
       "path": "release.json",
       "size": 1207,
-      "sha256": "6b86c31ff628ec6855d6bd7269a113905434614c02c98b3eaa0bdfd312f5695b"
+      "sha256": "f5ff833f08f9861c666301ab63a5a85855c7852bebde0506a1b5437e9b43356a"
     },
     {
       "path": "scripts/check-config.sh",
@@ -778,8 +778,8 @@
     },
     {
       "path": "scripts/test-edge.sh",
-      "size": 41254,
-      "sha256": "e2432cb01b01df41c84b1be92b9aa9407eef52dc6ce9ff96f8e4c0bddc5c3178"
+      "size": 41727,
+      "sha256": "b71f24485b4b28a1175f15408ee7baaab42c38c93c920b92d831fe03e03288d0"
     },
     {
       "path": "scripts/verify.sh",

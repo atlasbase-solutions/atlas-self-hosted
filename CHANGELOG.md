@@ -4,6 +4,14 @@ All notable changes to the Atlas Self-Hosted distribution are documented here, n
 
 Version 1.0.9 is the first public release of this repository. Its section lists every customer-facing change made since the 1.0.0 baseline, so that an installation made from an earlier private build can see everything it is about to receive.
 
+## 1.4.0 — 2026-12-04
+
+Changes since 1.3.3.
+
+### Features
+
+- Every portal user can connect an AI assistant — Claude, ChatGPT and any other AI agent that supports MCP — to the network's data at `https://<portal domain>/mcp`. The person signs in to the portal and approves the assistant on a consent screen; the assistant then gets the statistics, offers, conversions and payouts that this person sees in the portal, with the rights of their account and without payment details, contacts, visitor IP addresses or secrets. Users see and revoke their connections under Account → AI assistants, and the network owner turns AI assistant access on or off per role or per person and sees every connection of the network under Settings → API.
+
 ## 1.3.3 — 2026-11-24
 
 Changes since 1.3.2.
