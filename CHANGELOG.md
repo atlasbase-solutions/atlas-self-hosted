@@ -4,6 +4,20 @@ All notable changes to the Atlas Self-Hosted distribution are documented here, n
 
 Version 1.0.9 is the first public release of this repository. Its section lists every customer-facing change made since the 1.0.0 baseline, so that an installation made from an earlier private build can see everything it is about to receive.
 
+## 1.5.1 — 2026-12-22
+
+Changes since 1.4.0.
+
+### Features
+
+- Analytics → Cohorts is now a cohort builder: pick who enters the cohort and what should happen to them, add conditions on offers, partners, countries, sub labels and event amounts, and see the result immediately as curves by age or as a classic cohort table. Templates cover click conversion speed, registration to first deposit, second deposit and player value; an optional expectation (for example 35% first deposits by day 3) highlights partners that fall behind, and network staff can open the list of players behind any cell. Cohorts from a player event also work without the event analytics store.
+
+### Fixes
+
+- Click cohorts filtered by a conversion goal no longer fail with an internal error.
+- Cohort columns D3, D7, D14 and D30 now cover every day of their window (D2–3, D4–7, D8–14, D15–30): events on the days between the columns were previously left out of the matrix, its totals and the cumulative mode. An unfinished row no longer shows a total that includes cells still hidden as not yet due.
+- In the cohort builder, a goals block marked as needing a fix no longer draws a second red stripe across the left edge of its goal chips; the block is marked by a single stripe at its edge and the chips stay aligned.
+
 ## 1.4.0 — 2026-12-04
 
 Changes since 1.3.3.
