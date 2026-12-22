@@ -4,6 +4,14 @@ All notable changes to the Atlas Self-Hosted distribution are documented here, n
 
 Version 1.0.9 is the first public release of this repository. Its section lists every customer-facing change made since the 1.0.0 baseline, so that an installation made from an earlier private build can see everything it is about to receive.
 
+## 1.5.2 — 2026-12-22
+
+Changes since 1.5.1.
+
+### Fixes
+
+- A first start on empty volumes no longer fails at the gateway migration with a refused ClickHouse connection: the ClickHouse health check (and the Kubernetes startup and readiness probes) now reach the server over the network, so they pass only after its one-time initialisation has finished rather than during it.
+
 ## 1.5.1 — 2026-12-22
 
 Changes since 1.4.0.

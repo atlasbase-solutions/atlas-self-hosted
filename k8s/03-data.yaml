@@ -168,12 +168,15 @@ spec:
           ports:
             - {name: http, containerPort: 8123}
             - {name: native, containerPort: 9000}
+          # HTTP probes reach the pod address, not the loopback: on a fresh volume the
+          # image first runs a temporary server bound to 127.0.0.1, and an exec probe
+          # would report it ready while the migration Job is still refused.
           startupProbe:
-            exec: {command: ["clickhouse-client", "--query", "SELECT 1"]}
+            httpGet: {path: /ping, port: http}
             failureThreshold: 30
             periodSeconds: 5
           readinessProbe:
-            exec: {command: ["clickhouse-client", "--query", "SELECT 1"]}
+            httpGet: {path: /ping, port: http}
             periodSeconds: 5
           volumeMounts:
             - {name: data, mountPath: /var/lib/clickhouse}
