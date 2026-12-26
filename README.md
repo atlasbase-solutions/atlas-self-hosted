@@ -205,6 +205,7 @@ This section describes the business surface in detail so that an operator, a sec
 - A transactional payout ledger fed by conversions, with the payout basis frozen at the moment of conversion.
 - Hold, approve, reject and reverse conversions under explicit state rules, protected from stale concurrent edits.
 - A catalog of reward models rather than a single percentage: period revenue share over a configurable base (turnover, GGR, NGR, deposits, rake or a custom formula), share scales, marginal scales, retroactive volume tiers, volume tiers in money, fixed fees, guarantees and caps, and a share expiration window.
+- Period revenue share follows the deal, not the other way round: one offer can be split into products such as casino and sport with their own events, deductions and shares; players from selected countries or landings can have their own share; the share can grow with the revenue or with the number of approved first deposits; a formula can withhold a percentage or a fixed amount per event. Terms can be counted for a calendar month while partners are paid weekly, and a partner or a partner group can have individual terms. The accrual shows the calculation of every part.
 - The network's own revenue and margin on every deal, computed by the same engine as the partner's share.
 - Preview a period, close it from a consistent snapshot, and issue immutable payout documents — or issue one early when the situation calls for it.
 - Mark documents as paid; keep reversal and clawback history without rewriting an issued document.
@@ -622,7 +623,7 @@ The `config-quarantine` Kafka topic keeps configuration events the Gateway could
 
 ```sh
 docker compose --env-file env/compose.env run --rm \
-  --entrypoint atlas-update-check portal -installed 1.5.3
+  --entrypoint atlas-update-check portal -installed 1.5.5
 ```
 
 The same check is available to the network owner in Settings → License (**Check now**), which also shows a ready download command. The tool presents the installation's license to Atlas — `ATLAS_LICENSE_TOKEN`, the license installed from the portal or the offline file, in that order — verifies the signed answer and reports the current release. Atlas answers only a valid license; otherwise the tool shows the license status. To download the release, mount an operator-owned writable directory and add `-download /downloads/<version>` (a new or empty directory): the tool fetches the `vX.Y.Z` archive of this repository from GitHub, unpacks it and keeps it only if every file matches the Atlas release signature. It installs and restarts nothing; read `UPGRADE.md` before replacing a running installation. An isolated installation can download the release on another machine and check the copied directory with `atlas-update-check -verify`.

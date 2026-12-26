@@ -1,23 +1,23 @@
 {
   "product": "Atlas Self-Hosted",
-  "version": "1.5.3",
+  "version": "1.5.5",
   "edition": "self-hosted",
   "architecture": "linux/amd64",
-  "source_commit": "c458cd84caa5",
-  "built_at": "2026-12-26T03:25:17Z",
+  "source_commit": "512637797fdb",
+  "built_at": "2026-12-26T16:22:47Z",
   "license_signing_key_ids": [
     "k1"
   ],
   "artifacts": {
-    "atlas-config-backfill": "1bb45afc9ee4c1a399a0def65e4dacbb952cf617f1b84098610c53cbe28c09ba",
-    "atlas-gateway": "fefda640d87b6eb42f118c622dca8577def0b2da3dcc7506fa3d8ea8d27f20c9",
+    "atlas-config-backfill": "92c12a5393eee03407f4ed19123e00c95aaed1ac80773650e537deb6ca2c48c4",
+    "atlas-gateway": "0ab2e159ce796f3d8a73368935002d18bb332f5c97b706e753a85f2534a0a263",
     "atlas-migrate": "70abcbeecc02e810eea84046b7f77a4eae786bf57cf1f8d4b0d664e84cc0a71e",
     "atlas-outbound-deliveries": "ea2c08d2207d65908e42bc2a9f36a2a507b2889773a35b5ba544358e8f617fb6",
-    "atlas-payouts-quarantine": "dea839d50e8833be7b92fa2e7a9ae4800f60245980ba3c12532625a822a20dda",
-    "atlas-portal": "859fe2eb2ce424123b8c7db741a822c5b3e3aa3019b9630b7ab044ddb27bd4a9",
-    "atlas-reset-owner-password": "cb5ac26b56eb1a80983de3a01a9b121bb91e1943aaae7f2e30ed7291cb629cb9",
-    "atlas-rotate-secrets": "6160d8f67556abe9810111e9db2d35a3f6baed63006fde8393487c5a54264cc2",
-    "atlas-setup-code": "b76e8ed6c3f8a39333c8f34e99d652b2d219f60cb9a997946ce52bf2dbb84cf1",
+    "atlas-payouts-quarantine": "3ed5c3b2aee7e18e4d01a31f43bd23e9d96f41a0cc7fb20cc9faf6237a8e455f",
+    "atlas-portal": "bdf96b764c117ab74e7cb7ce7c35722e7c972ffe9a6f1d919b3f61e8106c2c75",
+    "atlas-reset-owner-password": "e6fd729693d76419d2f79fd02442983a9158f62280a2d9e7a3677054b03d9b38",
+    "atlas-rotate-secrets": "f7b043e805b78edd1616258f9535592593f662024cc6c7db6e1bfc13d8983395",
+    "atlas-setup-code": "6293b36fededa911e7f95c164015981cdaa112b9b14616daf7281cbb343ff809",
     "atlas-update-check": "5b4ca19fbeabbaa3e24234dc954bbbaefeb39ccdc2b9b5be76ac08e2343b001f"
   }
 }

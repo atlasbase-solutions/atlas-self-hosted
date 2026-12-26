@@ -4,6 +4,25 @@ All notable changes to the Atlas Self-Hosted distribution are documented here, n
 
 Version 1.0.9 is the first public release of this repository. Its section lists every customer-facing change made since the 1.0.0 baseline, so that an installation made from an earlier private build can see everything it is about to receive.
 
+## 1.5.5 — 2026-12-26
+
+Changes since 1.5.3.
+
+### Features
+
+- One partner can now have a different revenue-model deal without a separate offer. On the partner card, next to the individual percentage and thresholds, you can set what happens to a negative period, the partner's own share scale and the partner's own percentages for the deductions of the offer's formula. A partner group can have its own negative balance rule and share scale too. An empty field means "same as the offer", so the percentage is no longer required. The accrual breakdown marks deductions that use individual terms. The same fields are available in the public API for partner terms and group rates.
+- A revenue model can now be counted for a calendar month while partners are paid more often. With "Calendar month" selected, every payout period accrues the month to date minus what has already been accrued: the share scale and the cap apply to the month, the fixed part and the guarantee are accrued once, when the month ends, and an event rejected after its week was closed is corrected by the next week of the same month. The accrual shows how its amount was derived. Existing revenue models keep counting per payout period.
+- A goal paid as RevShare or Hybrid now says that a share of NGR, GGR or deposits for a period is set in the offer's "Revenue model" section, and links to it.
+- The share scale of a revenue model can be counted by the number of approved conversions of a goal instead of the amount of revenue, for example 25% below 10 first deposits and 30% from 10. A conversion counts in the calculation in which it was approved. The same choice is available for a partner's and a partner group's own scale. The formula gets a third kind of line, a fixed amount withheld for every event of a goal. The number of events in an accrual breakdown no longer includes refunds.
+- A revenue model can be split into products, for example casino and sport, each with its own events, deductions and share; the negative result of one product either reduces the others or stays with its product. Conditions give players from selected countries or landings their own share and deductions, and a partner's individual terms can also name the partner's campaigns and link labels. The country and the landing come from the click that brought the player and apply to all of the player's later events. The accrual shows the calculation of every part. The rate matrix of per-conversion goals gets the landing as a dimension.
+
+### Fixes
+
+- A revenue model whose share scale pays each layer at its own rate is now calculated the same way on every recalculation. Previously only the first calculation of a period used the layers; the next one paid the rate of the reached step on the whole base, so the partner was credited more than the deal says. Amounts of open periods are corrected automatically.
+- A conversion reported by the player's identifier, without a click, now gets the rate matrix row of the player's own country, device, OS, browser and landing. Previously such a conversion had no country and was paid at the goal's base rate even when the matrix had a row for that country. This changes the amounts of new accruals on offers with a rate matrix; existing accruals are not recalculated. Device, OS and browser are known only for players whose first click arrives after the upgrade.
+- The breakdown of a revenue-model accrual now lists the fixed part, the guarantee and the cap when they changed the amount, so the accrued sum can be derived line by line. A zero carry-over is no longer shown.
+- A revenue-model accrual of an open period is now recalculated when all of the partner's events in the period have been rejected; previously it kept the old amount. An event removed from the formula in the middle of a period stays in the calculation of that period, which follows the formula it started with. A "not calculated" mark is removed once the accrual can be calculated again.
+
 ## 1.5.3 — 2026-12-26
 
 Changes since 1.5.2.

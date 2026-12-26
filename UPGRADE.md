@@ -6,6 +6,30 @@ A new installation needs none of this: follow "One-line installation" or "Quick 
 
 Since 1.0.0 every database schema change arrives as a new numbered migration, and each migration runner records the checksum of every file it applied. An installation of 1.0.0 or later is therefore upgraded in place, without recreating its databases. If the installed version is older than the oldest supported source version of the release you are installing, stop and contact Atlas support before changing binaries or images.
 
+## Upgrading to 1.5.5
+
+Supported source versions: 1.0.0 and later.
+
+Release-specific steps, in order:
+
+1. **migration** (1.5.5): 1. The portal applies tenant migration `0032` on startup. It adds empty columns and one table; existing deals are calculated as before.
+2. **migration** (1.5.5): 1. The portal applies tenant migration `0031` on startup. It writes the scale mode into the revenue-model accruals of open periods; their amounts are recalculated within the next worker cycle.
+   2. Accruals of closed periods and accruals already on a payout document are not rewritten. If you use the "each layer at its own rate" mode, find the affected ones in the tenant schema and correct the difference with an adjustment line in the next payout document:
+
+      ```sql
+      SELECT c.conversion_id, c.offer_id, c.publisher_id, c.payout, c.payout_currency
+      FROM conversions c
+      JOIN offer_commission_programs p
+        ON p.program_id = (c.rate_snapshot #>> '{program,program_id}')::integer
+      WHERE c.kind = 'ngr_aggregate'
+        AND p.scale_mode = 'marginal'
+        AND c.rate_snapshot #>> '{breakdown,rate_source}' = 'commission_program_tier'
+        AND c.rate_snapshot #>> '{breakdown,scale_mode}' IS NULL;
+      ```
+3. **migration** (1.5.5): 1. The portal applies tenant migration `0033` on startup. It adds the cycle setting with the previous behaviour as the default and an index over revenue-model accruals.
+4. **migration** (1.5.5): 1. The portal applies tenant migration `0035` on startup. It adds the new settings with the previous behaviour as the default and an index over approved conversions, which can take a while on a large installation.
+5. **migration** (1.5.5): 1. The portal applies tenant migration `0034` on startup. It adds the new settings with the previous behaviour as the default and fills in the origin of existing players from stored conversions, which can take a while on a large installation.
+
 ## Upgrading to 1.5.3
 
 Supported source versions: 1.0.0 and later.
