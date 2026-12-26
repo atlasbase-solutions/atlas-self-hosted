@@ -6,6 +6,14 @@ A new installation needs none of this: follow "One-line installation" or "Quick 
 
 Since 1.0.0 every database schema change arrives as a new numbered migration, and each migration runner records the checksum of every file it applied. An installation of 1.0.0 or later is therefore upgraded in place, without recreating its databases. If the installed version is older than the oldest supported source version of the release you are installing, stop and contact Atlas support before changing binaries or images.
 
+## Upgrading to 1.5.3
+
+Supported source versions: 1.0.0 and later.
+
+Release-specific steps, in order:
+
+1. **migration** (1.5.3): - The portal applies a database migration on startup, and the gateway migration job adds one column to every tenant schema. Update the portal and the gateway together: an older gateway ignores the split and sends clicks as before.
+
 ## Upgrading to 1.5.2
 
 Supported source versions: 1.0.0 and later.

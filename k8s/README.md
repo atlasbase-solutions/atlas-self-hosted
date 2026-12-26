@@ -17,13 +17,13 @@ The Kubernetes manifests differ from the Docker Compose stack in two ways. The e
 Run from the repository root:
 
 ```bash
-docker build -f images/portal/Dockerfile -t registry.example.com/atlas/portal:1.5.2 .
-docker build -f images/gateway/Dockerfile -t registry.example.com/atlas/gateway:1.5.2 .
-docker build -f images/frontend/Dockerfile -t registry.example.com/atlas/frontend:1.5.2 .
+docker build -f images/portal/Dockerfile -t registry.example.com/atlas/portal:1.5.3 .
+docker build -f images/gateway/Dockerfile -t registry.example.com/atlas/gateway:1.5.3 .
+docker build -f images/frontend/Dockerfile -t registry.example.com/atlas/frontend:1.5.3 .
 
-docker push registry.example.com/atlas/portal:1.5.2
-docker push registry.example.com/atlas/gateway:1.5.2
-docker push registry.example.com/atlas/frontend:1.5.2
+docker push registry.example.com/atlas/portal:1.5.3
+docker push registry.example.com/atlas/gateway:1.5.3
+docker push registry.example.com/atlas/frontend:1.5.3
 ```
 
 Replace `registry.example.com` with your registry in the three `newName` values of `kustomization.yaml` (and in `05-apps.yaml`/`04-jobs.yaml` if you apply them without Kustomize). If the registry is private, add an `imagePullSecret` to the three application Deployments.
@@ -51,7 +51,7 @@ Read the "Licensing" section of the top-level `README.md` first: without a confi
 
   Then, in `05-apps.yaml`, uncomment the `atlas-license-file` volume and the matching `volumeMounts` entry on both the `portal` and `gateway` containers, and in `01-config.yaml` set `ATLAS_LICENSE_FILE: /etc/atlas/license/atlas.lic` and `ATLAS_LICENSE_ISOLATED: "true"`.
 
-In both cases set `ATLAS_LICENSE_PORTAL_DOMAIN` and `ATLAS_LICENSE_TRACKING_DOMAIN(S)` in `01-config.yaml` to exactly the domains of the license. Leaving the license empty is fine for a first look: the pods come up and stay diagnosable.
+In both cases set `ATLAS_LICENSE_PORTAL_DOMAIN` and `ATLAS_LICENSE_TRACKING_DOMAIN(S)` in `01-config.yaml` to the domains of the license; tracking domains the license does not name are your own choice. Leaving the license empty is fine for a first look: the pods come up and stay diagnosable.
 
 Create TLS using your normal certificate workflow. A manual example is:
 

@@ -129,9 +129,9 @@ data:
   # Set ATLAS_LICENSE_ISOLATED to "true" only for a cluster with no outbound
   # internet access, together with an offline license file from Atlas.
   ATLAS_LICENSE_ISOLATED: "false"
-  # Required as soon as a license is supplied: set them to exactly the domains
-  # the license was issued for (normally ATLAS_PORTAL_HOST / ATLAS_TRACKING_HOST
-  # above). Pods with a license and no declared domains refuse to start.
+  # Required as soon as a license is supplied: set them to the domains
+  # this installation serves (normally ATLAS_PORTAL_HOST / ATLAS_TRACKING_HOST
+  # above); every domain the license names must match it exactly. Pods with a license and no declared domains refuse to start.
   ATLAS_LICENSE_PORTAL_DOMAIN: ""
   ATLAS_LICENSE_TRACKING_DOMAIN: ""
   ATLAS_LICENSE_TRACKING_DOMAINS: ""

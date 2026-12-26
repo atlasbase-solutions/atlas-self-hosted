@@ -4,6 +4,22 @@ All notable changes to the Atlas Self-Hosted distribution are documented here, n
 
 Version 1.0.9 is the first public release of this repository. Its section lists every customer-facing change made since the 1.0.0 baseline, so that an installation made from an earlier private build can see everything it is about to receive.
 
+## 1.5.3 — 2026-12-26
+
+Changes since 1.5.2.
+
+### Security
+
+- The portal and the gateway are built with Go 1.27.5 and an updated network library. This closes published denial-of-service issues in request and header parsing, HTTP/2 handling and JSON decoding.
+
+### Features
+
+- The clicks of one campaign can now be split between 2 to 10 landing pages of its offer by weight. The split can be turned on, changed or turned off while the campaign is running, and the tracking link stays the same. The campaign shows which landing page converts better and an estimated spend and ROI for each one. The results of an offer's own landing rotation no longer include clicks from campaigns that choose the landing page themselves, so past comparisons may change slightly.
+- An offer's domains can be checked on demand: the portal server connects to each of them and shows the step where the connection breaks — name resolution, connection, TLS, certificate or download. The portal then makes outbound DNS queries and connections to the offer's own domains on ports 443 and 80; allow them in the egress firewall if you want to use the check.
+- With a license that names only the portal domain, the network owner changes tracking and postback domains in Settings → Domains without having the license reissued. The screen shows how many domain slots are used and does not let you exceed the number in the license; domains that already work are never switched off.
+
+  A tracking domain you remove can keep accepting clicks until a date you choose, for up to 90 days, and is then removed automatically. This works with any license. The license check now also reports the number of tracking domain slots in use, without domain names.
+
 ## 1.5.2 — 2026-12-22
 
 Changes since 1.5.1.

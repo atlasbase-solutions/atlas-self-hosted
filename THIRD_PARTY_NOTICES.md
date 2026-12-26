@@ -1,6 +1,6 @@
 # Third-party notices
 
-Atlas Self-Hosted includes third-party software and data. This file lists them with their licenses, as those licenses require for distribution in binary form. It covers Atlas release 1.5.1 and is generated from the shipped binaries and the Portal web application's dependencies.
+Atlas Self-Hosted includes third-party software and data. This file lists them with their licenses, as those licenses require for distribution in binary form. It covers Atlas release 1.5.2 and is generated from the shipped binaries and the Portal web application's dependencies.
 
 Atlas itself is proprietary software; see `LICENSE.md`. Nothing in this file grants rights to Atlas.
 
@@ -39,7 +39,7 @@ The Docker Compose stack and the Kubernetes manifests run these public images. T
 
 | Module | Version | License |
 |---|---|---|
-| `Go standard library and runtime` | 1.27.4 | BSD-3-Clause |
+| `Go standard library and runtime` | 1.27.5 | BSD-3-Clause |
 | `github.com/beorn7/perks` | v1.0.1 | MIT |
 | `github.com/cespare/xxhash/v2` | v2.3.0 | MIT |
 | `github.com/google/jsonschema-go` | v0.4.3 | MIT |
@@ -69,13 +69,13 @@ The Docker Compose stack and the Kubernetes manifests run these public images. T
 | `github.com/ua-parser/uap-go` | v0.0.0-20260529044130-17c35e68e58c | Apache-2.0 |
 | `github.com/yosida95/uritemplate/v3` | v3.0.2 | BSD-3-Clause |
 | `go.uber.org/atomic` | v1.12.0 | MIT |
-| `golang.org/x/crypto` | v0.57.0 | BSD-3-Clause |
+| `golang.org/x/crypto` | v0.60.0 | BSD-3-Clause |
 | `golang.org/x/image` | v0.46.0 | BSD-3-Clause |
-| `golang.org/x/net` | v0.60.0 | BSD-3-Clause |
+| `golang.org/x/net` | v0.64.0 | BSD-3-Clause |
 | `golang.org/x/oauth2` | v0.36.0 | BSD-3-Clause |
-| `golang.org/x/sync` | v0.23.0 | BSD-3-Clause |
-| `golang.org/x/sys` | v0.48.0 | BSD-3-Clause |
-| `golang.org/x/text` | v0.42.0 | BSD-3-Clause |
+| `golang.org/x/sync` | v0.25.0 | BSD-3-Clause |
+| `golang.org/x/sys` | v0.50.0 | BSD-3-Clause |
+| `golang.org/x/text` | v0.44.0 | BSD-3-Clause |
 | `golang.org/x/time` | v0.15.0 | BSD-3-Clause |
 | `google.golang.org/protobuf` | v1.36.12 | BSD-3-Clause |
 | `gopkg.in/yaml.v3` | v3.0.1 | MIT and Apache-2.0 |
@@ -200,7 +200,7 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 ```
 
-### Go standard library and runtime 1.27.4
+### Go standard library and runtime 1.27.5
 
 ```text
 Copyright 2009 The Go Authors.
@@ -2592,7 +2592,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### golang.org/x/crypto v0.57.0
+### golang.org/x/crypto v0.60.0
 
 ```text
 Copyright 2009 The Go Authors.
@@ -2656,7 +2656,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### golang.org/x/net v0.60.0
+### golang.org/x/net v0.64.0
 
 ```text
 Copyright 2009 The Go Authors.
@@ -2720,7 +2720,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### golang.org/x/sync v0.23.0
+### golang.org/x/sync v0.25.0
 
 ```text
 Copyright 2009 The Go Authors.
@@ -2752,7 +2752,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### golang.org/x/sys v0.48.0
+### golang.org/x/sys v0.50.0
 
 ```text
 Copyright 2009 The Go Authors.
@@ -2784,7 +2784,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### golang.org/x/text v0.42.0
+### golang.org/x/text v0.44.0
 
 ```text
 Copyright 2009 The Go Authors.
